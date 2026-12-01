@@ -466,7 +466,7 @@ with col1:
                             for r in safety_res.get("results",[])
                         ])
                         safety_resp = groq_client.chat.completions.create(
-                            model="llama-3.1-8b-instant",
+                            model="openai/gpt-oss-20b",
                             messages=[{
                                 "role": "user",
                                 "content": f"""Based on this info about {destination}: {safety_info}
@@ -758,7 +758,7 @@ Interests: {interests_text} | Notes: {special_requirements or 'None'}
 ## 🎒 PACKING LIST [10 essentials]"""
 
     resp = groq_client.chat.completions.create(
-        model="llama-3.1-8b-instant",
+        model="openai/gpt-oss-20b",
         messages=[
             {"role":"system","content":f"Expert travel planner in {lang_name}. Strict budget: {budget}."},
             {"role":"user","content":prompt}
@@ -977,7 +977,7 @@ if st.session_state.get("itinerary_ready"):
                     })
                     with st.spinner("🤔 Thinking..."):
                         chat_resp = groq_client.chat.completions.create(
-                            model="llama-3.1-8b-instant",
+                            model="openai/gpt-oss-20b",
                             messages=[
                                 {"role": "system", "content":
                                     f"You are a helpful travel assistant. "
@@ -1027,7 +1027,7 @@ if st.session_state.get("itinerary_ready"):
                     })
                     with st.spinner("🤔 Thinking..."):
                         chat_resp = groq_client.chat.completions.create(
-                            model="llama-3.1-8b-instant",
+                            model="openai/gpt-oss-20b",
                             messages=[
                                 {"role": "system", "content":
                                     f"Helpful travel assistant. Trip: {trip_days} days to "
